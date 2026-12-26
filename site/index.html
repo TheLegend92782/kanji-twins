@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanji Twins</title>
+<style>
+:root{--bg:#f3efe4;--ink:#1d1a18;--soft:#6b645a;--line:#d8d0be;--card:#fffdf6;--red:#c0282d;--han:"Noto Serif TC","Songti TC","Yu Mincho","Hiragino Mincho ProN","PMingLiU",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#16150f;--ink:#efeadd;--soft:#a39b8b;--line:#3a372d;--card:#211f18;--red:#ff6a63}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1040px;margin:auto;padding:20px 16px 60px;display:grid;gap:32px}
+header{display:flex;justify-content:space-between;align-items:center}h1{font-size:18px;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#lang{background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px}
+#card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 20px;position:relative;overflow:hidden;align-self:start}
+#word{font:600 clamp(64px,19vw,112px)/1.15 var(--han);text-align:center;margin:6px 0 10px}
+#ask{text-align:center;color:var(--soft);margin:0 0 18px}
+#picks{display:grid;gap:10px}#picks button{min-height:56px;background:none;border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-align:left}
+#picks button:disabled{cursor:default;opacity:.55}#picks .right{border:2px solid var(--red);opacity:1!important;font-weight:600}#picks .wrong{text-decoration:line-through}
+#tell{margin-top:18px;display:grid;gap:12px}#tell[hidden]{display:none}
+.side{display:grid;grid-template-columns:64px 1fr;gap:12px}.side small{color:var(--soft)}.side b{display:block}
+#note{color:var(--soft);font-size:14px;margin:0}
+#next{min-height:56px;border:0;border-radius:10px;background:var(--red);color:var(--bg);font-weight:700}
+#seal{position:absolute;right:16px;top:14px;width:62px;height:62px;border:3px solid var(--red);color:var(--red);border-radius:8px;display:grid;place-items:center;font:700 26px/1 var(--han);transform:rotate(-8deg)}
+#seal[hidden]{display:none}@media(prefers-reduced-motion:no-preference){#seal{animation:st .3s ease-out}@keyframes st{from{transform:rotate(-8deg) scale(1.9);opacity:0}}}
+h2{font-size:16px;margin:0 0 12px}#book{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+#book button{min-height:52px;border:1px dashed var(--line);border-radius:6px;background:none;font:500 18px/1.1 var(--han);color:var(--soft);padding:4px}
+#book .got{border:2px solid var(--red);color:var(--red)}#book [aria-current]{background:var(--card);color:var(--ink)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,460px) 1fr;column-gap:48px}header{grid-column:1/-1}#word{font-size:104px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Kanji Twins</h1><button id="lang"></button></header>
+<section id="card" aria-live="polite">
+<div id="seal" hidden>中</div>
+<div id="word" lang="ja"></div><p id="ask"></p><div id="picks"></div>
+<div id="tell" hidden>
+<div class="side"><small id="jl"></small><div><b id="jm"></b><small id="jr" lang="ja"></small></div></div>
+<div class="side"><small id="cl"></small><div><b id="cm"></b><small id="cr"></small></div></div>
+<p id="note"></p><button id="next"></button></div>
+</section>
+<section><h2 id="count"></h2><div id="book"></div></section>
+</main>
+<script>
+const WORDS = /*WORDS*/[];
+const T = {
+  en: { lang: "中文", ask: "What does it mean in Japanese?", jp: "Japanese", cn: "Chinese", next: "Next word", got: (n, m) => `Caught ${n} of ${m}` },
+  zh: { lang: "English", ask: "在日文裡是什麼意思？", jp: "日文", cn: "中文", next: "下一個", got: (n, m) => `已收集 ${n} / ${m}` },
+};
+const $ = (id) => document.getElementById(id);
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+let lang = store.get("kt-lang", /^zh/.test(navigator.language) ? "zh" : "en");
+const got = new Set(store.get("kt-got", []));
+let now, picks, chosen;
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function open(w) {
+  now = w; chosen = null;
+  // the right answer, the trap (what the Chinese word means), and one more word's meaning
+  const other = shuffle(WORDS.filter((x) => x !== w))[0];
+  picks = shuffle([{ right: true, en: w.japan.en, zh: w.japan.zh }, { en: w.chinese.en, zh: w.chinese.zh }, { en: other.japan.en, zh: other.japan.zh }]);
+  draw();
+}
+function next() {
+  const left = WORDS.filter((w) => w !== now && !got.has(w.word));
+  open(shuffle(left.length ? left : WORDS.filter((w) => w !== now))[0]);
+}
+function draw() {
+  const t = T[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  $("lang").textContent = t.lang; $("word").textContent = now.word; $("ask").textContent = t.ask;
+  $("picks").replaceChildren(...picks.map((p) => {
+    const b = document.createElement("button"); b.textContent = p[lang]; b.disabled = !!chosen;
+    if (chosen) b.className = p.right ? "right" : p === chosen ? "wrong" : "";
+    b.onclick = () => { chosen = p; if (p.right) { got.add(now.word); store.set("kt-got", [...got]); } draw(); $("next").focus({ preventScroll: true }); };
+    return b;
+  }));
+  $("seal").hidden = !(chosen && chosen.right); $("tell").hidden = !chosen;
+  $("jl").textContent = t.jp; $("jm").textContent = now.japan[lang]; $("jr").textContent = `${now.word} · ${now.reading}`;
+  $("cl").textContent = t.cn; $("cm").textContent = now.chinese[lang]; $("cr").textContent = `${now.chinese.word} · ${now.chinese.pinyin}`;
+  $("note").textContent = now.note || ""; $("note").hidden = !now.note; $("next").textContent = t.next;
+  $("count").textContent = t.got(WORDS.filter((w) => got.has(w.word)).length, WORDS.length);
+  $("book").replaceChildren(...WORDS.map((w) => {
+    const b = document.createElement("button"); b.textContent = w.word; b.lang = "ja";
+    if (got.has(w.word)) b.className = "got";
+    if (w === now) b.setAttribute("aria-current", "true");
+    b.onclick = () => { open(w); $("card").scrollIntoView({ block: "nearest" }); };
+    return b;
+  }));
+}
+$("lang").onclick = () => { lang = lang === "en" ? "zh" : "en"; store.set("kt-lang", lang); draw(); };
+$("next").onclick = next;
+next();
+</script>
+</body>
+</html>

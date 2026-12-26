@@ -1,0 +1,31 @@
+# Add a word
+
+1. Check that the word isn't already in the [`words`](words) folder.
+2. Make a new file there, named after the Japanese word, like `勉強.json`.
+3. Copy this in and change it:
+
+```json
+{
+  "word": "勉強",
+  "reading": "べんきょう",
+  "japan": { "en": "to study", "zh": "讀書、學習" },
+  "chinese": { "word": "勉強", "pinyin": "miǎnqiǎng", "en": "reluctant; to force someone", "zh": "不情願、逼別人做" },
+  "kind": "different"
+}
+```
+
+4. Open a pull request. A check runs by itself and tells you in plain words if something is off.
+
+Not on GitHub much? Open an issue with the word and we'll add it.
+
+## Rules for a good word
+
+- Someone who reads Chinese would guess the Japanese meaning wrong.
+- Use the everyday meaning on both sides, in your own words. Please don't paste from a dictionary.
+- Look the word up in one Japanese and one Chinese dictionary first, and say which ones in the pull request.
+- `kind` is `different` or `partial` (the meanings overlap).
+- `note` is optional. Use it when Taiwan and mainland China use the word differently.
+
+## Check it on your computer
+
+With [Node.js](https://nodejs.org) 20 or newer, run `npm test`. There is nothing to install.

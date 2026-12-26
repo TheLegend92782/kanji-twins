@@ -1,0 +1,17 @@
+{
+  "name": "kanji-twins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Words that look the same in Japanese and Chinese but don't mean the same thing.",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": { ".": "./dist/index.js", "./words.json": "./dist/words.json" },
+  "files": ["dist"],
+  "scripts": {
+    "check": "node scripts/check.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/check.js && node scripts/build.js && node --test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

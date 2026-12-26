@@ -1,0 +1,15 @@
+{
+  "word": "医院",
+  "reading": "いいん",
+  "japan": {
+    "en": "a small clinic",
+    "zh": "診所"
+  },
+  "chinese": {
+    "word": "醫院",
+    "pinyin": "yīyuàn",
+    "en": "hospital",
+    "zh": "大型的看病機構"
+  },
+  "kind": "different"
+}

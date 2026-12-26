@@ -1,0 +1,46 @@
+# Kanji Twins
+
+If you can read Chinese, you can already read a lot of Japanese. Then 勉強 shows up and it means "to study", 手紙 is a letter, and 大丈夫 is just "okay".
+
+This is a free list of those words, for people who know Chinese and are learning Japanese.
+
+| Word | In Japanese | In Chinese |
+|---|---|---|
+| 勉強 べんきょう | to study | to force someone |
+| 手紙 てがみ | a letter you mail | toilet paper |
+| 娘 むすめ | daughter | mother |
+| 新聞 しんぶん | newspaper | the news |
+
+會中文的人學日文，最容易被「長得一樣、意思不同」的漢字騙到。這裡把這些字整理起來，免費使用。
+
+## Use it
+
+First run `npm run build` (needs [Node.js](https://nodejs.org) 20 or newer, nothing else to install). Everything lands in `dist/`:
+
+- **Play:** open `index.html`. Guess what a word means in Japanese, and every word you catch gets a red stamp.
+- **Anki:** in Anki, go to File → Import and pick `kanji-twins-anki.txt`. It makes a deck called Kanji Twins.
+- **Code:** use `words.json`, or import the words from `index.js`.
+
+## Add a word
+
+Know one we missed? Each word is one small file, so you don't need to know how to code. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## What's in a word
+
+```json
+{
+  "word": "勉強",
+  "reading": "べんきょう",
+  "japan": { "en": "to study", "zh": "讀書、學習" },
+  "chinese": { "word": "勉強", "pinyin": "miǎnqiǎng", "en": "reluctant; to force someone", "zh": "不情願、逼別人做" },
+  "kind": "different"
+}
+```
+
+`kind` is `different` when the everyday meanings don't match, and `partial` when they overlap. Chinese is written in Traditional characters, the way Taiwan writes it.
+
+## License
+
+[MIT](LICENSE).
+
+The meanings are written for this project, not copied from a dictionary. The first 59 words were checked against [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) (Electronic Dictionary Research and Development Group, CC BY-SA 4.0) and [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) (CC BY-SA 4.0). Thanks to both.

@@ -1,0 +1,15 @@
+{
+  "word": "新聞",
+  "reading": "しんぶん",
+  "japan": {
+    "en": "newspaper",
+    "zh": "報紙"
+  },
+  "chinese": {
+    "word": "新聞",
+    "pinyin": "xīnwén",
+    "en": "the news",
+    "zh": "最新消息的報導"
+  },
+  "kind": "different"
+}

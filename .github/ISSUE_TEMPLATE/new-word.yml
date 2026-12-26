@@ -1,0 +1,17 @@
+name: Suggest a word
+description: A word that looks the same in Japanese and Chinese but means something else
+title: "New word: "
+labels: [new word]
+body:
+  - type: input
+    id: word
+    attributes: { label: The word and its reading, placeholder: 勉強 べんきょう }
+    validations: { required: true }
+  - type: input
+    id: japanese
+    attributes: { label: What it means in Japanese }
+    validations: { required: true }
+  - type: input
+    id: chinese
+    attributes: { label: What it means in Chinese }
+    validations: { required: true }

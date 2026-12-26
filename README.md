@@ -4,6 +4,8 @@ If you can read Chinese, you can already read a lot of Japanese. Then 勉強 sho
 
 This is a free list of those words, for people who know Chinese and are learning Japanese.
 
+**[Play the quiz](https://thelegend92782.github.io/kanji-twins/)** and see how many you catch.
+
 | Word | In Japanese | In Chinese |
 |---|---|---|
 | 勉強 べんきょう | to study | to force someone |
@@ -15,11 +17,11 @@ This is a free list of those words, for people who know Chinese and are learning
 
 ## Use it
 
-First run `npm run build` (needs [Node.js](https://nodejs.org) 20 or newer, nothing else to install). Everything lands in `dist/`:
+- **Play:** [open the quiz](https://thelegend92782.github.io/kanji-twins/). Guess what a word means in Japanese, and every word you catch gets a red stamp.
+- **Anki:** save [this file](https://thelegend92782.github.io/kanji-twins/kanji-twins-anki.txt) (right-click, Save link as). In Anki, go to File → Import and pick it. It makes a deck called Kanji Twins.
+- **Code:** all the words are in [words.json](https://thelegend92782.github.io/kanji-twins/words.json).
 
-- **Play:** open `index.html`. Guess what a word means in Japanese, and every word you catch gets a red stamp.
-- **Anki:** in Anki, go to File → Import and pick `kanji-twins-anki.txt`. It makes a deck called Kanji Twins.
-- **Code:** use `words.json`, or import the words from `index.js`.
+To build it yourself, run `npm run build` with [Node.js](https://nodejs.org) 20 or newer. Nothing else to install, and everything lands in `dist/`.
 
 ## Add a word
 

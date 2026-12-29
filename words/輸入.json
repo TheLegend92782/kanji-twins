@@ -11,5 +11,9 @@
     "en": "to type in; to import",
     "zh": "打字進去；進口"
   },
-  "kind": "partial"
+  "kind": "partial",
+  "trap": {
+    "en": "to type in",
+    "zh": "打字進去"
+  }
 }

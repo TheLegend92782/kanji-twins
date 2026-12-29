@@ -19,6 +19,8 @@ for (const [name, change, message] of [
   ["unknown kind", (w) => { w.kind = "same"; }, /"kind"/],
   ["missing meaning", (w) => { delete w.japan.zh; }, /japan.zh/],
   ["same meaning twice", (w) => { w.chinese.en = w.japan.en; }, /isn't a twin/],
+  ["trap that is right too", (w) => { w.chinese.en = "to force someone; to study"; }, /right in Japanese too/],
+  ["half a trap", (w) => { w.trap = { en: "to force someone" }; }, /trap.zh/],
   ["made-up field", (w) => { w.extra = 1; }, /isn't a field/],
 ]) test(`catches: ${name}`, () => { const w = good(); change(w); assert.match(problems("勉強.json", w).join(), message); });
 

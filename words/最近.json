@@ -11,5 +11,9 @@
     "en": "recently; soon; nearest",
     "zh": "不久前或不久後、距離最短"
   },
-  "kind": "partial"
+  "kind": "partial",
+  "trap": {
+    "en": "soon; nearest",
+    "zh": "不久後、距離最短"
+  }
 }

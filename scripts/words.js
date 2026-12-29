@@ -6,7 +6,9 @@ export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."
 const HAN = /\p{Script=Han}/u;
 const KANA = /^[ぁ-んァ-ヶー]+$/;
 const PINYIN = /^[a-zü āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+$/;
-const FIELDS = ["word", "reading", "japan", "chinese", "kind", "note"];
+const FIELDS = ["word", "reading", "japan", "chinese", "kind", "note", "trap"];
+
+const parts = (s) => s.toLowerCase().split(/[;,、；，]/).map((p) => p.trim()).filter(Boolean);
 
 // Returns a list of plain-English problems. An empty list means the file is good.
 export function problems(file, w) {
@@ -33,6 +35,13 @@ export function problems(file, w) {
   if (!["different", "partial"].includes(w.kind)) out.push(`"kind" should be "different" or "partial"`);
   if (w.japan.en === w.chinese.en) out.push(`both sides mean the same thing, so it isn't a twin`);
   if ("note" in w) text(w.note, "note");
+  if ("trap" in w) { text(w.trap?.en, "trap.en"); text(w.trap?.zh, "trap.zh"); }
+  // The quiz offers the trap as a wrong answer, so it can't hold a meaning that is right in Japanese.
+  const trap = { ...w.chinese, ...w.trap };
+  for (const l of ["en", "zh"]) {
+    const both = typeof trap[l] === "string" ? parts(trap[l]).filter((p) => parts(w.japan[l]).includes(p)) : [];
+    if (both.length) out.push(`"${both[0]}" is right in Japanese too, so the quiz can't use it as a wrong answer. Add "trap" with only the Chinese meaning`);
+  }
   for (const k of Object.keys(w)) if (!FIELDS.includes(k)) out.push(`"${k}" isn't a field we use`);
   return out;
 }

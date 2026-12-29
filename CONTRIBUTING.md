@@ -24,6 +24,7 @@ Not on GitHub much? Open an issue with the word and we'll add it.
 - Use the everyday meaning on both sides, in your own words. Please don't paste from a dictionary.
 - Look the word up in one Japanese and one Chinese dictionary first, and say which ones in the pull request.
 - `kind` is `different` or `partial` (the meanings overlap).
+- `trap` is only needed when one Chinese meaning is also right in Japanese. Put just the Chinese-only meaning there, like `"trap": { "en": "to type in", "zh": "打字進去" }` for 輸入. The quiz uses it as the wrong answer.
 - `note` is optional. Use it when Taiwan and mainland China use the word differently.
 
 ## Check it on your computer

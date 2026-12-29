@@ -12,5 +12,9 @@
     "zh": "處理、照料；菜餚"
   },
   "kind": "partial",
-  "note": "Taiwan also uses 料理 for food, because of Japanese."
+  "note": "Taiwan also uses 料理 for food, because of Japanese.",
+  "trap": {
+    "en": "to take care of, to handle",
+    "zh": "處理、照料"
+  }
 }

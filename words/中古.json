@@ -12,5 +12,9 @@
     "zh": "中世紀；二手"
   },
   "kind": "partial",
-  "note": "Taiwan says 中古車 for a used car, the same way as Japanese."
+  "note": "Taiwan says 中古車 for a used car, the same way as Japanese.",
+  "trap": {
+    "en": "the Middle Ages",
+    "zh": "中世紀"
+  }
 }

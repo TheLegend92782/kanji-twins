@@ -66,9 +66,9 @@ const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math
 
 function open(w) {
   now = w; chosen = null;
-  // the right answer, the trap (what the Chinese word means), and one more word's meaning
+  // the right answer, the trap (what only the Chinese word means), and one more word's meaning
   const other = shuffle(WORDS.filter((x) => x !== w))[0];
-  picks = shuffle([{ right: true, en: w.japan.en, zh: w.japan.zh }, { en: w.chinese.en, zh: w.chinese.zh }, { en: other.japan.en, zh: other.japan.zh }]);
+  picks = shuffle([{ right: true, en: w.japan.en, zh: w.japan.zh }, { en: (w.trap || w.chinese).en, zh: (w.trap || w.chinese).zh }, { en: other.japan.en, zh: other.japan.zh }]);
   draw();
 }
 function next() {

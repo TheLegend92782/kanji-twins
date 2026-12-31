@@ -15,6 +15,8 @@ This is a free list of those words, for people who know Chinese and are learning
 
 會中文的人學日文，最容易被「長得一樣、意思不同」的漢字騙到。這裡把這些字整理起來，免費使用。
 
+在页面右上角选「简体中文」或「繁體中文」。切换后会保留当前题目和学习进度，搜索可以用简体或繁体。
+
 ## Use it
 
 - **Play:** [open the quiz](https://thelegend92782.github.io/kanji-twins/). Guess what a word means in Japanese, and every word you catch gets a red stamp.
@@ -39,7 +41,7 @@ Know one we missed? Each word is one small file, so you don't need to know how t
 }
 ```
 
-`kind` is `different` when the everyday meanings don't match, and `partial` when they overlap. Chinese is written in Traditional characters, the way Taiwan writes it.
+`kind` is `different` when the everyday meanings don't match, and `partial` when they overlap. The word files and exports use Traditional Chinese. In the quiz, choose English, 繁體中文 or 简体中文 at the top. The page remembers your choice and accepts both scripts in search. Japanese spellings stay the same.
 
 ## License
 

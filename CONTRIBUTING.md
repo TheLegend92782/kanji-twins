@@ -16,6 +16,8 @@
 
 4. Open a pull request. A check runs by itself and tells you in plain words if something is off.
 
+Keep the Chinese text in the word file in Traditional characters. When a Chinese spelling or meaning also needs a Simplified form, add the exact phrase to [site/simplified.json](site/simplified.json), for example `"讀書、學習": "读书、学习"`. Include the quiz trap if it differs too. The page uses the original phrase when there is no entry. Leave Japanese words and readings alone.
+
 Not on GitHub much? Open an issue with the word and we'll add it.
 
 ## Rules for a good word

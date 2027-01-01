@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, load } from "./words.js";
+import { forPage } from "./simplified.js";
 
 export function ankiText(words) {
   const clean = (s) => s.replace(/[\t\n]/g, " ");
@@ -26,5 +27,5 @@ write("words.json", json + "\n");
 write("index.js", `export const words = ${json};\nexport default words;\n`);
 write("kanji-twins-anki.txt", ankiText(words));
 const page = fs.readFileSync(path.join(ROOT, "site", "index.html"), "utf8");
-write("index.html", page.replace("/*WORDS*/[]", () => JSON.stringify(words).replace(/</g, "\\u003c")));
+write("index.html", page.replace("/*WORDS*/[]", () => JSON.stringify(words.map(forPage)).replace(/</g, "\\u003c")));
 console.log(`Built ${words.length} words into dist/`);

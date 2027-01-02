@@ -20,6 +20,7 @@ This is a free list of those words, for people who know Chinese and are learning
 ## Use it
 
 - **Play:** [open the quiz](https://thelegend92782.github.io/kanji-twins/). Guess what a word means in Japanese, and every word you catch gets a red stamp.
+- **Listen** after answering to hear the Japanese reading. The button appears when your browser has a Japanese voice.
 - **Anki:** save [this file](https://thelegend92782.github.io/kanji-twins/kanji-twins-anki.txt) (right-click, Save link as). In Anki, go to File → Import and pick it. It makes a deck called Kanji Twins.
 - **Code:** all the words are in [words.json](https://thelegend92782.github.io/kanji-twins/words.json).
 

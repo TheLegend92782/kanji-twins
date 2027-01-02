@@ -1,0 +1,19 @@
+{
+  "word": "深刻",
+  "reading": "しんこく",
+  "japan": {
+    "en": "serious (of a problem)",
+    "zh": "（問題）嚴重"
+  },
+  "chinese": {
+    "word": "深刻",
+    "pinyin": "shēnkè",
+    "en": "insightful, lasting in one's memory",
+    "zh": "見解透徹、印象難忘"
+  },
+  "kind": "partial",
+  "trap": {
+    "en": "memorable (of a first impression)",
+    "zh": "（第一印象）讓人難忘"
+  }
+}

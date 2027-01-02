@@ -1,0 +1,19 @@
+{
+  "word": "事情",
+  "reading": "じじょう",
+  "japan": {
+    "en": "the circumstances behind something",
+    "zh": "背後的情況或緣由"
+  },
+  "chinese": {
+    "word": "事情",
+    "pinyin": "shìqing",
+    "en": "a matter or a task to take care of",
+    "zh": "發生的事、要辦的事"
+  },
+  "kind": "partial",
+  "trap": {
+    "en": "something on your to-do list",
+    "zh": "待辦的事"
+  }
+}

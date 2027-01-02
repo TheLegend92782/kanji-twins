@@ -1,0 +1,20 @@
+{
+  "word": "百姓",
+  "reading": "ひゃくしょう",
+  "japan": {
+    "en": "a farmer",
+    "zh": "農民"
+  },
+  "chinese": {
+    "word": "百姓",
+    "pinyin": "bǎixìng",
+    "en": "ordinary people in all walks of life",
+    "zh": "各行各業的普通人"
+  },
+  "kind": "partial",
+  "note": "In older Japanese, 百姓 could also mean the common people. 農家 is a more neutral term for a farmer today.",
+  "trap": {
+    "en": "the general public in today's news",
+    "zh": "現代新聞裡的一般民眾"
+  }
+}

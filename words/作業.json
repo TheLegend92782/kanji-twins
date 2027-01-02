@@ -1,0 +1,19 @@
+{
+  "word": "作業",
+  "reading": "さぎょう",
+  "japan": {
+    "en": "work such as assembling parts",
+    "zh": "組裝零件之類的工作"
+  },
+  "chinese": {
+    "word": "作業",
+    "pinyin": "zuòyè",
+    "en": "homework or a work assignment",
+    "zh": "回家功課、工作任務"
+  },
+  "kind": "partial",
+  "trap": {
+    "en": "homework from school",
+    "zh": "老師出的回家功課"
+  }
+}

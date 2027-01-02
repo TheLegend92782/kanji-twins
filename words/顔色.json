@@ -1,0 +1,19 @@
+{
+  "word": "顔色",
+  "reading": "かおいろ",
+  "japan": {
+    "en": "someone's complexion or expression",
+    "zh": "臉色、神情"
+  },
+  "chinese": {
+    "word": "顏色",
+    "pinyin": "yánsè",
+    "en": "a color, also a look on someone's face",
+    "zh": "色彩、臉色"
+  },
+  "kind": "partial",
+  "trap": {
+    "en": "a color such as red or blue",
+    "zh": "紅、藍等色彩"
+  }
+}

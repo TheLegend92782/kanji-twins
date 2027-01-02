@@ -1,0 +1,19 @@
+{
+  "word": "裁判",
+  "reading": "さいばん",
+  "japan": {
+    "en": "a trial or a ruling in court",
+    "zh": "法院的審理或判決"
+  },
+  "chinese": {
+    "word": "裁判",
+    "pinyin": "cáipàn",
+    "en": "a referee, a court ruling",
+    "zh": "比賽的裁判員、法院的判決"
+  },
+  "kind": "partial",
+  "trap": {
+    "en": "the referee in a match",
+    "zh": "球賽中判罰的人"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "word": "小人",
+  "reading": "しょうにん",
+  "japan": {
+    "en": "a child on a fare chart",
+    "zh": "票價表上的兒童"
+  },
+  "chinese": {
+    "word": "小人",
+    "pinyin": "xiǎorén",
+    "en": "a petty person, or a humble “I” in old stories",
+    "zh": "品行卑劣的人、舊時對自己的謙稱"
+  },
+  "kind": "different",
+  "note": "On tickets, read 小人 as しょうにん. With the reading しょうじん it can mean a petty person.",
+  "trap": {
+    "en": "a humble way to say “I” to an official",
+    "zh": "舊時在官員面前的謙卑自稱"
+  }
+}

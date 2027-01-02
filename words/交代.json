@@ -1,0 +1,19 @@
+{
+  "word": "交代",
+  "reading": "こうたい",
+  "japan": {
+    "en": "to take turns or switch places",
+    "zh": "輪替、換人接手"
+  },
+  "chinese": {
+    "word": "交代",
+    "pinyin": "jiāodài",
+    "en": "to explain what happened, to hand over duties",
+    "zh": "說明事情的經過、交接工作"
+  },
+  "kind": "partial",
+  "trap": {
+    "en": "to explain what happened",
+    "zh": "說明事情的經過"
+  }
+}

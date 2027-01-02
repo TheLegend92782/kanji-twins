@@ -21,7 +21,10 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focu
 #tell{margin-top:18px;display:grid;gap:12px}#tell[hidden]{display:none}
 .side{display:grid;grid-template-columns:64px 1fr;gap:12px}.side small{color:var(--soft)}.side b{display:block}
 #note{color:var(--soft);font-size:14px;margin:0}
-#next{min-height:56px;border:0;border-radius:10px;background:var(--red);color:var(--bg);font-weight:700}
+#actions{display:flex;flex-wrap:wrap;gap:10px}
+#listen{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:0 14px}
+#listen svg{vertical-align:-.2em;margin-right:6px}
+#next{flex:1;min-height:56px;border:0;border-radius:10px;background:var(--red);color:var(--bg);font-weight:700}
 #seal{position:absolute;right:16px;top:14px;width:62px;height:62px;border:3px solid var(--red);color:var(--red);border-radius:8px;display:grid;place-items:center;font:700 26px/1 var(--han);transform:rotate(-8deg)}
 #seal[hidden]{display:none}@media(prefers-reduced-motion:no-preference){#seal{animation:st .3s ease-out}@keyframes st{from{transform:rotate(-8deg) scale(1.9);opacity:0}}}
 h2{font-size:16px;margin:0 0 12px}#book{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
@@ -46,7 +49,13 @@ h2{font-size:16px;margin:0 0 12px}#book{display:grid;grid-template-columns:repea
 <div id="tell" hidden>
 <div class="side"><small id="jl"></small><div><b id="jm"></b><small id="jr" lang="ja"></small></div></div>
 <div class="side"><small id="cl"></small><div><b id="cm"></b><small id="cr"></small></div></div>
-<p id="note" lang="en"></p><button id="next"></button></div>
+<p id="note" lang="en"></p>
+<div id="actions">
+<button id="listen" type="button" hidden>
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/></svg><span id="listenText"></span>
+</button>
+<button id="next"></button>
+</div></div>
 </section>
 <section>
 <h2 id="count"></h2>
@@ -59,11 +68,11 @@ h2{font-size:16px;margin:0 0 12px}#book{display:grid;grid-template-columns:repea
 const WORDS = /*WORDS*/[];
 const T = {
   en: { lang: "Language", ask: "What does it mean in Japanese?", jp: "Japanese", cn: "Chinese", next: "Next word", got: (n, m) => `Caught ${n} of ${m}`,
-    search: "Search kanji, kana or meaning", empty: "No matching words." },
+    listen: "Listen", search: "Search kanji, kana or meaning", empty: "No matching words." },
   zh: { lang: "語言", ask: "在日文裡是什麼意思？", jp: "日文", cn: "中文", next: "下一個", got: (n, m) => `已收集 ${n} / ${m}`,
-    search: "搜尋漢字、假名或詞義", empty: "找不到符合的詞語。" },
+    listen: "聽發音", search: "搜尋漢字、假名或詞義", empty: "找不到符合的詞語。" },
   hans: { lang: "语言", ask: "在日文里是什么意思？", jp: "日文", cn: "中文", next: "下一个", got: (n, m) => `已收集 ${n} / ${m}`,
-    search: "搜索汉字、假名或词义", empty: "找不到符合的词语。" },
+    listen: "听发音", search: "搜索汉字、假名或词义", empty: "找不到符合的词语。" },
 };
 const $ = (id) => document.getElementById(id);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -73,7 +82,29 @@ const got = new Set(store.get("kt-got", []));
 let now, picks, chosen;
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+const speech = typeof SpeechSynthesisUtterance === "function" ? globalThis.speechSynthesis : null;
+let voice;
+function updateVoice() {
+  try {
+    voice = speech?.getVoices().find((v) => /^ja([-_]|$)/i.test(v.lang));
+  } catch {
+    voice = null;
+  }
+  $("listen").hidden = !chosen || !voice;
+}
+speech?.addEventListener?.("voiceschanged", updateVoice);
+$("listen").onclick = () => {
+  if (!chosen || !voice) return;
+  // Use the reading on the card, since the same kanji can have several readings.
+  const utterance = new SpeechSynthesisUtterance(now.reading);
+  utterance.lang = "ja-JP";
+  utterance.voice = voice;
+  speech.cancel();
+  speech.speak(utterance);
+};
+
 function open(w) {
+  if (chosen) speech?.cancel?.();
   now = w; chosen = null;
   // the right answer, the trap (what only the Chinese word means), and one more word's meaning
   const other = shuffle(WORDS.filter((x) => x !== w))[0];
@@ -103,6 +134,8 @@ function draw() {
   $("cr").textContent = `${simplified ? now.chinese.hansWord : now.chinese.word} · ${now.chinese.pinyin}`;
   $("cr").lang = simplified ? "zh-Hans" : "zh-Hant";
   $("note").textContent = (simplified ? now.hansNote : now.note) || ""; $("note").hidden = !now.note; $("next").textContent = t.next;
+  $("listenText").textContent = t.listen;
+  updateVoice();
   $("count").textContent = t.got(WORDS.filter((w) => got.has(w.word)).length, WORDS.length);
   $("search").placeholder = t.search;
   $("search").setAttribute("aria-label", t.search);
